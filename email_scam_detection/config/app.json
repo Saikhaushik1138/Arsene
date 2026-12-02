@@ -1,0 +1,11 @@
+{
+  "name": "Email Scam Detection",
+  "version": "0.1.0",
+  "theme": "Light",
+  "default_mode": "hybrid",
+  "directories": [
+    "models"
+  ],
+  "selected": "",
+  "hardware": "cpu"
+}

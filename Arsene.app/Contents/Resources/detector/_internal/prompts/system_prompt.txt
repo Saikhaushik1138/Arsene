@@ -1,0 +1,1 @@
+Review the message in context. Distinguish ordinary correspondence, unsolicited promotion, and deceptive requests. Check whether each matched rule supports the verdict. Base the explanation on specific evidence, treating missing information as unknown. Use a heuristic risk score from 0 to 100.

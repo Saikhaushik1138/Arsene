@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.gguf
+config/settings.json
+results/
+.DS_Store
+.ruff_cache/

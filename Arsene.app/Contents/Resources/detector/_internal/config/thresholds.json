@@ -1,0 +1,10 @@
+{
+  "suspicious": 12,
+  "specific_class": 40,
+  "minimum_groups": 2,
+  "precedence": [
+    "PHISHING",
+    "SCAM",
+    "SPAM"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "context_length": 8192,
+  "seed": 42,
+  "profiles": {
+    "baseline": {
+      "temperature": 0.0,
+      "max_tokens": 280
+    },
+    "short": {
+      "temperature": 0.0,
+      "max_tokens": 256
+    }
+  }
+}
