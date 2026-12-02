@@ -1,10 +1,10 @@
-# Arsene
+# Arsene – Scam Mail Analyzer
 
-Arsene analyzes email locally on an Apple Silicon Mac. Paste a message or open a TXT, EML, or MSG file to see a verdict, a 0–100 risk score, and an explanation. The detector combines rules for headers, sender details, links, and attachments with Qwen3-4B-Instruct-2507. The risk score is a heuristic.
+Arsene checks an email for signs of a scam. Paste in a message and click **Analyze email**. The app checks things like the sender’s address and the links in the message. A model called Qwen reads the email and those clues, then explains why the message looks safe or suspicious. It all runs on your Mac.
 
-## Run the Mac app
+## Try it on your Mac
 
-From the repository root, download the model once (about 2.5 GB), verify its checksum, and launch Arsene. The native app includes the inference runtime.
+You’ll need an Apple Silicon Mac running macOS 13 or later. Open Terminal in the project folder (the one containing `Arsene.app`). Copy and run the commands below. They download the model once (about 2.5 GB), check that the download is complete, and open the app.
 
 ```bash
 model=Arsene.app/Contents/Resources/Qwen.gguf
@@ -15,11 +15,19 @@ curl -fL --retry 3 -o "$model.download" \
   open Arsene.app
 ```
 
-Click **Analyze email** to review one message. To measure performance across a dataset, choose **Evaluate CSV…** and select a UTF-8 file with `body` and `label` columns. The evaluator reports coverage and failed predictions alongside precision, recall, and F1. [Evaluation guide](email_scam_detection/docs/evaluation_guide.md) · [Evaluation report (PDF)](Arsene-email-evaluation.pdf)
+For a first test, paste this made-up email into the app and click **Analyze email**.
 
-## Run the Python workbench
+> Your mailbox is full. Reply with your password today or your account will be closed.
 
-The workbench adds configurable benchmarks, a confusion matrix, and CSV export. Install native arm64 Python 3.12, complete the model download above, and run these commands from the repository root. For Python 3.11, prefix the setup command with `PYTHON=python3.11`.
+Look at the explanation to see which clues the app picked up. A higher score out of 100 means the app found more reason for concern. You can also open a TXT, EML, or MSG file to check a saved email. Next time, just double-click **Arsene.app**.
+
+## Check a list of emails
+
+Choose **Evaluate CSV…** and open a UTF-8 CSV file. Put each message in a column named `body` and its known category in a column named `label`, such as `SAFE` or `SCAM`. The app compares its answers with your labels so you can see where it got things right or wrong. [Evaluation guide](email_scam_detection/docs/evaluation_guide.md) · [Project results (PDF)](Arsene-email-evaluation.pdf)
+
+## Run the Python version
+
+The Python version lets you try different settings and save results as a CSV. After downloading the model, install Python 3.12 for Apple Silicon and run these commands from the project folder.
 
 ```bash
 cd email_scam_detection
@@ -27,4 +35,4 @@ cd email_scam_detection
 ./scripts/run_app.sh
 ```
 
-Run `./scripts/run_tests.sh -q -rs` from the same directory to execute the tests. The Swift interface lives in `macos/`, the Python desktop in `frontend/`, and the analyzer in `backend/`. [Developer guide](email_scam_detection/docs/developer_guide.md) · [API reference](email_scam_detection/docs/api_reference.md)
+If you use Python 3.11, run `PYTHON=python3.11 ./scripts/setup_mac.sh` for the setup step. To run the tests, use `./scripts/run_tests.sh -q -rs` from the same folder. [Developer guide](email_scam_detection/docs/developer_guide.md) · [API reference](email_scam_detection/docs/api_reference.md)
